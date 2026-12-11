@@ -1,3 +1,4 @@
+use rand::Rng;
 use raylib::prelude::Color;
 
 pub const PALETTE: [Color; 37] = [
@@ -54,13 +55,9 @@ pub fn fill_array(array: &mut [i32; 10000]) {
 
 pub fn loop_through_array(array: &mut [i32; 10000]) {
     for i in (0..9900).rev() {
-        let random = rand::random_range(0..=3);
+        let random = rand::thread_rng().gen_range(0..=3);
         let below_cell = array[i + 100];
-        let mut target_i = i.saturating_sub(random as usize);
-
-        if target_i / 100 != i / 100 {
-            target_i += 100;
-        }
+        let mut target_i = (i / 100) * 100 + ((i % 100) + 100 - (random as usize)) % 100;
 
         array[target_i] = (below_cell - random).max(0);
     }
