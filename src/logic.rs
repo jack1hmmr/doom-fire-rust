@@ -55,7 +55,7 @@ pub fn fill_array(array: &mut [i32; 10000]) {
 
 pub fn loop_through_array(array: &mut [i32; 10000]) {
     for i in (0..9900).rev() {
-        let random = rand::thread_rng().gen_range(0..=3);
+        let random = rand::thread_rng().gen_range(0..=2);
         let below_cell = array[i + 100];
         let mut target_i = (i / 100) * 100 + ((i % 100) + 100 - (random as usize)) % 100;
 

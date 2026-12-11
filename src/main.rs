@@ -11,6 +11,8 @@ fn main() {
         .title("doom-fire-rust")
         .build();
 
+    rl.set_target_fps(15);
+
     let mut array = logic::make_array();
 
     while !rl.window_should_close() {
